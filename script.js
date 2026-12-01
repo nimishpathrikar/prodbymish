@@ -263,7 +263,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.classList.add('is-done');
-        status.textContent = "You're in. You'll hear it first.";
+        status.textContent = "You're in. You'll get it first.";
         status.setAttribute('tabindex', '-1');
         status.focus();
       }).catch(function () {
@@ -276,6 +276,6 @@
   // No-JS fallback lands back on /?subscribed=1
   if (form && /[?&]subscribed=1/.test(location.search)) {
     form.classList.add('is-done');
-    status.textContent = "You're in. You'll hear it first.";
+    status.textContent = "You're in. You'll get it first.";
   }
 })();

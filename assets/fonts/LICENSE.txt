@@ -1,0 +1,5 @@
+These fonts are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Sixtyfour by Jens Kutilek
+- Workbench by Jens Kutilek
+- Archivo Narrow by Omnibus-Type
+Latin subsets downloaded from Google Fonts.

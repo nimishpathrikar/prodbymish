@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prod. by Mish — Dark Trap Producer</title>
-  <meta name="description" content="Prod. by Mish is a dark trap producer. Heavy 808s, cold melodies. Beats, sound kits and presets in development. Sign up to hear the first drop before anyone else.">
+  <title>Prod. by Mish — Dark Trap Sound Kits &amp; Plugins</title>
+  <meta name="description" content="Prod. by Mish makes sound kits and plugins for dark trap. Heavy 808s, cold textures, cheap or free. Sign up to get the first release before anyone else.">
   <meta name="theme-color" content="#FF1515">
   <meta name="color-scheme" content="dark">
   <!-- Live URL; update if you add a custom domain -->
@@ -13,25 +13,25 @@
   <!-- Open Graph / social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Prod. by Mish">
-  <meta property="og:title" content="Prod. by Mish — Dark Trap Producer">
-  <meta property="og:description" content="Heavy 808s, cold melodies. The first drop is in the darkroom now.">
+  <meta property="og:title" content="Prod. by Mish — Dark Trap Sound Kits &amp; Plugins">
+  <meta property="og:description" content="Dark trap sound kits and plugins. Cheap or free. The first release is in the darkroom now.">
   <meta property="og:url" content="https://prodbymish.netlify.app/">
   <meta property="og:image" content="https://prodbymish.netlify.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PROD.BY MISH in red and dark pixel lettering">
+  <meta property="og:image:alt" content="PROD.BY MISH: sound kits and plugins">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Prod. by Mish — Dark Trap Producer">
-  <meta name="twitter:description" content="Heavy 808s, cold melodies. The first drop is in the darkroom now.">
+  <meta name="twitter:title" content="Prod. by Mish — Dark Trap Sound Kits &amp; Plugins">
+  <meta name="twitter:description" content="Dark trap sound kits and plugins. Cheap or free. The first release is in the darkroom now.">
   <meta name="twitter:image" content="https://prodbymish.netlify.app/assets/og-image.png">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sixtyfour:BLED,SCAN@0..100,-53..100&family=Workbench:BLED,SCAN@0..100,-53..100&family=Archivo+Narrow:wght@400;700&display=swap">
+  <!-- Self-hosted fonts: the two display faces are preloaded so the logo draws immediately -->
+  <link rel="preload" href="/assets/fonts/sixtyfour-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/workbench-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
     /* Mark JS as on so intro animations can start hidden; un-hide if script.js never runs. */
@@ -42,9 +42,9 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicGroup",
+    "@type": "Organization",
     "name": "Prod. by Mish",
-    "genre": "Dark trap",
+    "description": "Dark trap sound kits and plugins.",
     "url": "https://prodbymish.netlify.app/",
     "sameAs": ["[INSTAGRAM_URL]", "[YOUTUBE_URL]"]
   }
@@ -78,18 +78,18 @@
     <!-- 2. Intro + links -->
     <section class="band band--dark intro" aria-labelledby="intro-text">
       <div class="col">
-        <p class="intro__text" id="intro-text">Prod. by Mish is a dark trap producer. Heavy 808s, cold melodies. The first drop is in the darkroom now.</p>
+        <p class="intro__text" id="intro-text">Prod. by Mish makes sound kits and plugins for dark trap. Heavy 808s, cold textures, cheap or free. The first release is in the darkroom now.</p>
 
         <ul class="biglinks">
           <li>
             <a class="biglink" href="#signup" style="--scan:-53">
-              <span>First drop: soon</span>
+              <span>Sound kits: soon</span>
               <svg class="arrow" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><path d="M2 12H108" /><path class="arrow__head" d="M100 3l12 9-12 9" /></svg>
             </a>
           </li>
           <li>
             <a class="biglink" href="#signup" style="--scan:-20">
-              <span>Sound kits: soon</span>
+              <span>Plugins: soon</span>
               <svg class="arrow" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><path d="M2 12H108" /><path class="arrow__head" d="M100 3l12 9-12 9" /></svg>
             </a>
           </li>
@@ -107,7 +107,7 @@
     <!-- 3. Signup + waveform -->
     <section class="band band--red studio" id="signup" aria-labelledby="signup-label">
       <div class="col">
-        <p class="studio__text">Every track starts as a sound: an 808 tuned until it hurts, a sample chopped past recognition. Nothing here is finished yet. The beats, the kits and the presets are still developing. Leave your email and you'll hear the first one before anyone else.</p>
+        <p class="studio__text">Every sound starts somewhere: an 808 tuned until it hurts, a texture bent past recognition. Nothing here is finished yet. The kits and plugins are still in development. Leave your email and you'll get the first one before anyone else.</p>
 
         <form class="signup" name="first-drop" method="POST" action="/?subscribed=1" data-netlify="true" netlify-honeypot="bot-field" id="signup-form">
           <input type="hidden" name="form-name" value="first-drop">
@@ -115,7 +115,7 @@
             <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
           </p>
 
-          <label class="signup__label" for="email" id="signup-label">GET THE FIRST DROP</label>
+          <label class="signup__label" for="email" id="signup-label">GET THE FIRST RELEASE</label>
           <div class="signup__row">
             <input class="signup__input" type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" aria-describedby="signup-status">
             <button class="signup__btn" type="submit">NOTIFY ME <span aria-hidden="true">→</span></button>
@@ -134,7 +134,7 @@
                 <svg class="playbtn__pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
                 <svg class="playbtn__play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2v12l10-6z"/></svg>
               </button>
-              <span>untitled_01.wav (in progress)</span> <span class="timecode" id="timecode" aria-hidden="true">00:42 / 02:58</span></span>
+              <span>808_kit_vol1.wav (in progress)</span> <span class="timecode" id="timecode" aria-hidden="true">00:42 / 02:58</span></span>
             <!-- [INSTAGRAM_URL] placeholder -->
             <a href="[INSTAGRAM_URL]" rel="noopener">Follow on Instagram</a>
           </figcaption>
@@ -148,7 +148,7 @@
     <div class="col">
       <p class="footer__logo">PROD. BY MISH</p>
       <!-- [EMAIL] placeholder (appears twice: href + text) -->
-      <p>Bookings &amp; collabs: <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <p>Contact &amp; collabs: <a href="mailto:[EMAIL]">[EMAIL]</a></p>
       <!-- [INSTAGRAM_URL] / [YOUTUBE_URL] placeholders -->
       <p><a href="[INSTAGRAM_URL]" rel="noopener">Instagram @prodbymish</a> <span aria-hidden="true">·</span> <a href="[YOUTUBE_URL]" rel="noopener">YouTube</a></p>
       <p>© 2026 Prod. by Mish</p>
