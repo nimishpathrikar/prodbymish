@@ -1,0 +1,380 @@
+/* Prod. by Mish — two colours, square corners, vw everything. */
+
+:root {
+  --red: #FF1515;
+  --dark: #1A0000;
+  --col-left: 8.3vw;
+  --col-w: 67vw;
+  --body: max(16px, 1.8vw);
+  --narrow: "Arial Narrow", "Archivo Narrow", "Helvetica Neue", Arial, sans-serif;
+  --pixel: "Sixtyfour", monospace;
+  --bench: "Workbench", monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--dark);
+  color: var(--red);
+  font-family: var(--narrow);
+  font-weight: 700;
+  font-stretch: condensed;
+  font-size: var(--body);
+  line-height: 1.2;
+  overflow-x: hidden;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+::selection { background: var(--dark); color: var(--red); }
+.band--dark ::selection { background: var(--red); color: var(--dark); }
+
+/* Focus: thick square outline in the opposite colour of the band */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--col-left);
+  top: -100px;
+  z-index: 100;
+  background: var(--dark);
+  color: var(--red);
+  padding: 12px 16px;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Bands ---------- */
+.band { position: relative; }
+.band--red { background: var(--red); color: var(--dark); }
+.band--dark { background: var(--dark); color: var(--red); }
+
+.col {
+  margin-left: var(--col-left);
+  width: var(--col-w);
+}
+
+/* ---------- Edge notches ---------- */
+.notches {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  /* difference blend: dark on red bands, red on dark bands */
+  mix-blend-mode: difference;
+}
+.notch {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  width: 3.6vw;
+  height: var(--h);
+  background: var(--red);
+  will-change: transform, opacity;
+}
+.notch--r { left: auto; right: 0; }
+
+/* ---------- 1. Masthead ---------- */
+.masthead {
+  height: 24vw;
+  overflow: hidden;
+}
+.logo {
+  margin: 0;
+  font-family: var(--pixel);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.logo__prod,
+.logo__mish {
+  position: absolute;
+  white-space: nowrap;
+}
+.logo__prod {
+  left: 23.6vw;
+  top: 2.6vw;
+  font-size: 9vw;
+  font-variation-settings: 'BLED' 50, 'SCAN' 51;
+}
+.logo__mish {
+  left: 7.5vw;
+  top: 8.4vw;
+  font: inherit;
+  font-size: 14vw;
+  line-height: 1;
+  font-variation-settings: 'BLED' 0, 'SCAN' -43;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+.logo__mish.is-ready { cursor: pointer; }
+.logo__mish.is-playing { animation: tag-glitch 0.5s steps(4) 1; }
+
+@keyframes tag-glitch {
+  0%   { transform: translateX(0);      font-variation-settings: 'BLED' 0,  'SCAN' -43; }
+  25%  { transform: translateX(-0.6vw); font-variation-settings: 'BLED' 60, 'SCAN' 40; }
+  50%  { transform: translateX(0.4vw);  font-variation-settings: 'BLED' 20, 'SCAN' 100; }
+  75%  { transform: translateX(-0.2vw); font-variation-settings: 'BLED' 80, 'SCAN' -10; }
+  100% { transform: translateX(0);      font-variation-settings: 'BLED' 0,  'SCAN' -43; }
+}
+
+/* ---------- 2. Intro ---------- */
+.intro {
+  padding: 6vw 0 7vw;
+  text-transform: uppercase;
+}
+.intro__text { max-width: 52vw; }
+
+.biglinks {
+  list-style: none;
+  margin: 5vw 0 0;
+  padding: 0;
+}
+.biglinks li + li { margin-top: 1.4vw; }
+
+.biglink {
+  --scan: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2vw;
+  min-height: 44px;
+  font-family: var(--bench);
+  font-weight: 400;
+  font-size: 4.3vw;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-variation-settings: 'BLED' 0, 'SCAN' var(--scan);
+}
+.biglink:hover,
+.biglink:focus-visible {
+  animation: scan-sweep 1.2s steps(12) infinite;
+}
+@keyframes scan-sweep {
+  0%   { font-variation-settings: 'BLED' 0,  'SCAN' var(--scan); }
+  50%  { font-variation-settings: 'BLED' 40, 'SCAN' 100; }
+  100% { font-variation-settings: 'BLED' 0,  'SCAN' var(--scan); }
+}
+
+.arrow {
+  flex: none;
+  width: 7vw;
+  height: 1.4vw;
+  min-width: 48px;
+  min-height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  stroke-linecap: butt;
+  overflow: visible;
+  transition: transform 0.25s steps(3);
+}
+.arrow__head { stroke-dasharray: none; }
+.biglink:hover .arrow,
+.biglink:focus-visible .arrow { transform: translateX(1.2vw); }
+
+/* ---------- 3. Studio / signup ---------- */
+.studio { padding: 6vw 0 6vw; }
+.studio__text { max-width: 58vw; }
+
+.signup { margin-top: 4.5vw; }
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.signup__label {
+  display: block;
+  font-family: var(--bench);
+  font-weight: 400;
+  font-size: max(22px, 2.6vw);
+  font-variation-settings: 'BLED' 0, 'SCAN' 0;
+  margin-bottom: 1.2vw;
+}
+
+.signup__row {
+  display: flex;
+  max-width: 52vw;
+}
+.signup__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  height: max(48px, 4.2vw);
+  padding: 0 1.2vw;
+  border: 2px solid var(--dark);
+  border-right: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dark);
+  font: inherit;
+  font-size: var(--body);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.signup__input::placeholder { color: var(--dark); opacity: 0.55; }
+.signup__input:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 3px;
+}
+
+.signup__btn {
+  flex: none;
+  min-height: 44px;
+  height: max(48px, 4.2vw);
+  padding: 0 1.8vw;
+  border: 2px solid var(--dark);
+  border-radius: 0;
+  background: var(--dark);
+  color: var(--red);
+  font: inherit;
+  font-size: var(--body);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.signup__btn:hover { background: var(--red); color: var(--dark); }
+.signup__btn:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
+.signup__btn[disabled] { cursor: wait; }
+
+.signup__status {
+  min-height: 1.4em;
+  margin-top: 1vw;
+}
+.signup.is-done .signup__row { display: none; }
+.signup.is-done .signup__status {
+  font-family: var(--bench);
+  font-weight: 400;
+  font-size: max(20px, 2.2vw);
+  text-transform: uppercase;
+}
+
+/* Waveform player */
+.player { margin: 5vw 0 0; }
+.player__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--dark);
+  overflow: hidden;
+}
+.wave {
+  position: absolute;
+  inset: 12% 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45%;
+}
+.wave__bar {
+  flex: 1 1 0;
+  height: 100%;
+  background: var(--red);
+  transform: scaleY(var(--s, 0.3));
+  transform-origin: 50% 50%;
+}
+
+.player__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2vw;
+  margin-top: 1vw;
+  font-weight: 400;
+  font-size: max(14px, 1.2vw);
+}
+.player__caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- 4. Footer ---------- */
+.footer {
+  padding: 5vw 0 6vw;
+}
+.footer p + p { margin-top: 0.5em; }
+.footer__logo {
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: max(18px, 2.2vw);
+  font-variation-settings: 'BLED' 30, 'SCAN' 20;
+  margin-bottom: 1.6vw;
+}
+.footer a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+.footer a:hover,
+.player__caption a:hover { text-decoration-thickness: 3px; }
+
+/* ---------- Phones / tablets ---------- */
+@media (max-width: 760px) {
+  :root {
+    --col-left: 8.3vw;
+    --col-w: 83.4vw;
+  }
+  .masthead { height: 25vw; }
+  .intro__text,
+  .studio__text,
+  .signup__row { max-width: none; }
+
+  .intro { padding: 12vw 0 14vw; }
+  .biglinks { margin-top: 10vw; }
+  .biglinks li + li { margin-top: 3vw; }
+  .biglink {
+    font-size: 7.4vw;
+    flex-wrap: wrap;
+    gap: 3vw;
+  }
+  .arrow { width: 14vw; height: 3vw; }
+
+  .studio { padding: 12vw 0; }
+  .signup { margin-top: 9vw; }
+  .signup__label { margin-bottom: 3vw; }
+  .signup__row { flex-direction: column; gap: 10px; }
+  .signup__input { border-right: 2px solid var(--dark); padding: 0 12px; }
+  .signup__btn { width: 100%; }
+
+  .player { margin-top: 10vw; }
+  .player__caption { margin-top: 2vw; }
+  .footer { padding: 12vw 0; }
+  .footer__logo { margin-bottom: 4vw; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

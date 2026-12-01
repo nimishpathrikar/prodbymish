@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prod. by Mish — Dark Trap Producer</title>
+  <meta name="description" content="Prod. by Mish is a dark trap producer. Heavy 808s, cold melodies. Beats, sound kits and presets in development. Sign up to hear the first drop before anyone else.">
+  <meta name="theme-color" content="#FF1515">
+  <meta name="color-scheme" content="dark">
+  <!-- [SITE_URL] placeholder: replace with your live Netlify URL, e.g. https://prodbymish.netlify.app -->
+  <link rel="canonical" href="[SITE_URL]/">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prod. by Mish">
+  <meta property="og:title" content="Prod. by Mish — Dark Trap Producer">
+  <meta property="og:description" content="Heavy 808s, cold melodies. The first drop is in the darkroom now.">
+  <meta property="og:url" content="[SITE_URL]/">
+  <meta property="og:image" content="[SITE_URL]/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PROD.BY MISH in red and dark pixel lettering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prod. by Mish — Dark Trap Producer">
+  <meta name="twitter:description" content="Heavy 808s, cold melodies. The first drop is in the darkroom now.">
+  <meta name="twitter:image" content="[SITE_URL]/assets/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sixtyfour:BLED,SCAN@0..100,-53..100&family=Workbench:BLED,SCAN@0..100,-53..100&family=Archivo+Narrow:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Prod. by Mish",
+    "genre": "Dark trap",
+    "url": "[SITE_URL]/",
+    "sameAs": ["[INSTAGRAM_URL]", "[YOUTUBE_URL]"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Edge notches (decorative) -->
+  <div class="notches" aria-hidden="true">
+    <span class="notch" style="--y:14vh;--h:1.6vw"></span>
+    <span class="notch" style="--y:41vh;--h:0.8vw"></span>
+    <span class="notch" style="--y:63vh;--h:3vw"></span>
+    <span class="notch" style="--y:86vh;--h:1.2vw"></span>
+    <span class="notch notch--r" style="--y:22vh;--h:0.9vw"></span>
+    <span class="notch notch--r" style="--y:49vh;--h:2.4vw"></span>
+    <span class="notch notch--r" style="--y:77vh;--h:1.4vw"></span>
+  </div>
+
+  <!-- 1. Header -->
+  <header class="band band--red masthead">
+    <h1 class="logo" aria-label="prod. by Mish">
+      <span class="logo__prod" aria-hidden="true">PROD.BY</span>
+      <button class="logo__mish" type="button" id="tag-btn" aria-label="Play producer tag">
+        <span aria-hidden="true">MISH</span>
+      </button>
+    </h1>
+  </header>
+
+  <main id="main">
+    <!-- 2. Intro + links -->
+    <section class="band band--dark intro" aria-labelledby="intro-text">
+      <div class="col">
+        <p class="intro__text" id="intro-text">Prod. by Mish is a dark trap producer. Heavy 808s, cold melodies. The first drop is in the darkroom now.</p>
+
+        <ul class="biglinks">
+          <li>
+            <a class="biglink" href="#signup" style="--scan:-53">
+              <span>First drop: soon</span>
+              <svg class="arrow" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><path d="M2 12H108" /><path class="arrow__head" d="M100 3l12 9-12 9" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="biglink" href="#signup" style="--scan:-20">
+              <span>Sound kits: soon</span>
+              <svg class="arrow" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><path d="M2 12H108" /><path class="arrow__head" d="M100 3l12 9-12 9" /></svg>
+            </a>
+          </li>
+          <li>
+            <!-- [EMAIL] placeholder -->
+            <a class="biglink" href="mailto:[EMAIL]" style="--scan:10">
+              <span>Say hi</span>
+              <svg class="arrow" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><path d="M2 12H108" /><path class="arrow__head" d="M100 3l12 9-12 9" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Signup + waveform -->
+    <section class="band band--red studio" id="signup" aria-labelledby="signup-label">
+      <div class="col">
+        <p class="studio__text">Every track starts as a sound: an 808 tuned until it hurts, a sample chopped past recognition. Nothing here is finished yet. The beats, the kits and the presets are still developing. Leave your email and you'll hear the first one before anyone else.</p>
+
+        <form class="signup" name="first-drop" method="POST" action="/?subscribed=1" data-netlify="true" netlify-honeypot="bot-field" id="signup-form">
+          <input type="hidden" name="form-name" value="first-drop">
+          <p class="hp" aria-hidden="true">
+            <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <label class="signup__label" for="email" id="signup-label">GET THE FIRST DROP</label>
+          <div class="signup__row">
+            <input class="signup__input" type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" aria-describedby="signup-status">
+            <button class="signup__btn" type="submit">NOTIFY ME <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="signup__status" id="signup-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <figure class="player">
+          <div class="player__screen" aria-hidden="true">
+            <div class="wave" id="wave"></div>
+          </div>
+          <figcaption class="player__caption">
+            <span>untitled_01.wav (in progress)</span>
+            <!-- [INSTAGRAM_URL] placeholder -->
+            <a href="[INSTAGRAM_URL]" rel="noopener">Follow on Instagram</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="band band--dark footer">
+    <div class="col">
+      <p class="footer__logo">PROD. BY MISH</p>
+      <!-- [EMAIL] placeholder (appears twice: href + text) -->
+      <p>Bookings &amp; collabs: <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <!-- [INSTAGRAM_URL] / [YOUTUBE_URL] placeholders -->
+      <p><a href="[INSTAGRAM_URL]" rel="noopener">Instagram @prodbymish</a> <span aria-hidden="true">·</span> <a href="[YOUTUBE_URL]" rel="noopener">YouTube</a></p>
+      <p>© 2026 Prod. by Mish</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
