@@ -75,16 +75,18 @@
   var START_AT = 42;
   var playhead = document.getElementById('playhead');
   var timecode = document.getElementById('timecode');
-  var t0 = null;
+  var playBtn = document.getElementById('play-btn');
   var lastSec = -1;
+  var clock = 0;          // seconds of "playback" so far; only advances while playing
+  var lastTick = null;
+  var playing = !reduced; // reduced motion starts paused; the visitor can still press play
 
   function fmt(sec) {
     var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function drawPlayhead(now) {
-    if (t0 === null) t0 = now;
-    var pos = (START_AT + (now - t0) / 1000) % TRACK_LEN;
+  function drawPlayhead() {
+    var pos = (START_AT + clock) % TRACK_LEN;
     if (playhead) playhead.style.setProperty('--p', (pos / TRACK_LEN).toFixed(4));
     var sec = Math.floor(pos);
     if (timecode && sec !== lastSec) {
@@ -93,18 +95,36 @@
     }
   }
 
+  function setPlaying(on) {
+    playing = on;
+    lastTick = null;
+    if (!playBtn) return;
+    playBtn.classList.toggle('is-paused', !on);
+    playBtn.setAttribute('aria-label', on ? 'Pause waveform' : 'Play waveform');
+  }
+
   var waveVisible = true;
   var lastDraw = 0;
   function loop(now) {
-    if (waveVisible && !reduced && !document.hidden && now - lastDraw > 70) { // ~14fps, slow and steppy
-      drawWave(now / 1000);
-      drawPlayhead(now);
+    var active = playing && waveVisible && !document.hidden;
+    if (!active) {
+      lastTick = null;
+    } else if (now - lastDraw > 70) { // ~14fps, slow and steppy
+      if (lastTick !== null) clock += (now - lastTick) / 1000;
+      lastTick = now;
+      drawWave(2.1 + clock);
+      drawPlayhead();
       lastDraw = now;
     }
     requestAnimationFrame(loop);
   }
   if (bars.length) {
-    drawWave(2.1); // initial still frame (used as-is under reduced motion)
+    drawWave(2.1); // initial still frame
+    drawPlayhead();
+    setPlaying(playing);
+    if (playBtn) {
+      playBtn.addEventListener('click', function () { setPlaying(!playing); });
+    }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         waveVisible = entries[0].isIntersecting;

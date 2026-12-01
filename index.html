@@ -129,7 +129,12 @@
             <div class="playhead-track"><span class="playhead" id="playhead"></span></div>
           </div>
           <figcaption class="player__caption">
-            <span>untitled_01.wav (in progress) <span class="timecode" id="timecode" aria-hidden="true">00:42 / 02:58</span></span>
+            <span class="player__track">
+              <button class="playbtn" type="button" id="play-btn" aria-label="Pause waveform">
+                <svg class="playbtn__pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+                <svg class="playbtn__play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2v12l10-6z"/></svg>
+              </button>
+              <span>untitled_01.wav (in progress)</span> <span class="timecode" id="timecode" aria-hidden="true">00:42 / 02:58</span></span>
             <!-- [INSTAGRAM_URL] placeholder -->
             <a href="[INSTAGRAM_URL]" rel="noopener">Follow on Instagram</a>
           </figcaption>
