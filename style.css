@@ -138,6 +138,45 @@ a { color: inherit; }
   100% { transform: translateX(0);      font-variation-settings: 'BLED' 0,  'SCAN' -43; }
 }
 
+/* Intro: logo "tunes in" like a monitor warming up (JS adds .is-tuning, then .is-live) */
+.logo__mish > span { display: inline-block; }
+
+.js .logo:not(.is-tuning):not(.is-live) .logo__prod,
+.js .logo:not(.is-tuning):not(.is-live) .logo__mish > span { opacity: 0; }
+
+.logo.is-tuning .logo__mish > span {
+  animation: mish-tune 1.3s steps(13) both;
+}
+.logo.is-tuning .logo__prod {
+  animation: prod-tune 0.9s steps(9) 0.25s both;
+}
+@keyframes mish-tune {
+  0%   { opacity: 0; transform: translateX(-1vw); font-variation-settings: 'BLED' 100, 'SCAN' 100; }
+  12%  { opacity: 1; }
+  20%  { opacity: 0; }
+  28%  { opacity: 1; transform: translateX(0.8vw); font-variation-settings: 'BLED' 80, 'SCAN' 70; }
+  55%  { transform: translateX(-0.4vw); font-variation-settings: 'BLED' 40, 'SCAN' 10; }
+  80%  { transform: translateX(0.2vw); font-variation-settings: 'BLED' 15, 'SCAN' -25; }
+  100% { opacity: 1; transform: none; font-variation-settings: 'BLED' 0, 'SCAN' -43; }
+}
+@keyframes prod-tune {
+  0%   { opacity: 0; transform: translateX(1vw); font-variation-settings: 'BLED' 100, 'SCAN' -53; }
+  20%  { opacity: 1; }
+  35%  { opacity: 0; }
+  50%  { opacity: 1; transform: translateX(-0.5vw); font-variation-settings: 'BLED' 90, 'SCAN' 0; }
+  100% { opacity: 1; transform: none; font-variation-settings: 'BLED' 50, 'SCAN' 51; }
+}
+
+/* 808 pulse: brief bleed on each kick */
+.logo.is-live .logo__mish > span.kick {
+  animation: kick 0.32s steps(3) 1;
+}
+@keyframes kick {
+  0%   { font-variation-settings: 'BLED' 0,  'SCAN' -43; }
+  30%  { font-variation-settings: 'BLED' 38, 'SCAN' -30; }
+  100% { font-variation-settings: 'BLED' 0,  'SCAN' -43; }
+}
+
 /* ---------- 2. Intro ---------- */
 .intro {
   padding: 6vw 0 7vw;
@@ -191,6 +230,33 @@ a { color: inherit; }
   transition: transform 0.25s steps(3);
 }
 .arrow__head { stroke-dasharray: none; }
+
+/* Links scan in when scrolled into view (JS adds .is-in) */
+.biglinks li:nth-child(2) { --i: 1; }
+.biglinks li:nth-child(3) { --i: 2; }
+
+.js .biglinks:not(.is-in) .biglink > span,
+.js .biglinks:not(.is-in) .arrow { opacity: 0; }
+
+.biglinks.is-in .biglink > span {
+  animation: link-in 0.9s steps(9) backwards;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+.biglinks.is-in .arrow {
+  animation: arrow-in 0.4s steps(4) backwards;
+  animation-delay: calc(var(--i, 0) * 0.18s + 0.65s);
+}
+@keyframes link-in {
+  0%   { opacity: 0; font-variation-settings: 'BLED' 100, 'SCAN' 100; }
+  15%  { opacity: 1; }
+  25%  { opacity: 0; }
+  35%  { opacity: 1; font-variation-settings: 'BLED' 70, 'SCAN' 60; }
+  100% { opacity: 1; font-variation-settings: 'BLED' 0, 'SCAN' var(--scan); }
+}
+@keyframes arrow-in {
+  0%   { opacity: 0; transform: translateX(-3vw); }
+  100% { opacity: 1; transform: none; }
+}
 .biglink:hover .arrow,
 .biglink:focus-visible .arrow { transform: translateX(1.2vw); }
 
@@ -296,6 +362,41 @@ a { color: inherit; }
   background: var(--red);
   transform: scaleY(var(--s, 0.3));
   transform-origin: 50% 50%;
+}
+
+/* Playhead: difference blend so it shows over bars and background alike */
+.playhead-track {
+  position: absolute;
+  top: 7%;
+  bottom: 7%;
+  left: 5%;
+  right: 5%;
+  pointer-events: none;
+}
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--p, 0.236) * 100%);
+  width: max(2px, 0.18vw);
+  background: var(--red);
+  mix-blend-mode: difference;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(8px, 0.8vw);
+  height: max(8px, 0.8vw);
+  transform: translateX(-50%);
+  background: var(--red);
+}
+
+.timecode {
+  margin-left: 1.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .player__caption {

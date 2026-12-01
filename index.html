@@ -33,6 +33,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sixtyfour:BLED,SCAN@0..100,-53..100&family=Workbench:BLED,SCAN@0..100,-53..100&family=Archivo+Narrow:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Mark JS as on so intro animations can start hidden; un-hide if script.js never runs. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__mishReady) document.documentElement.classList.remove('js'); }, 4000);
+  </script>
 
   <script type="application/ld+json">
   {
@@ -121,9 +126,10 @@
         <figure class="player">
           <div class="player__screen" aria-hidden="true">
             <div class="wave" id="wave"></div>
+            <div class="playhead-track"><span class="playhead" id="playhead"></span></div>
           </div>
           <figcaption class="player__caption">
-            <span>untitled_01.wav (in progress)</span>
+            <span>untitled_01.wav (in progress) <span class="timecode" id="timecode" aria-hidden="true">00:42 / 02:58</span></span>
             <!-- [INSTAGRAM_URL] placeholder -->
             <a href="[INSTAGRAM_URL]" rel="noopener">Follow on Instagram</a>
           </figcaption>

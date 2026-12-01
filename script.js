@@ -1,6 +1,7 @@
 /* Prod. by Mish — small vanilla JS: notches, waveform, tag sound, form. */
 (function () {
   'use strict';
+  window.__mishReady = true;
 
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduced = reduceMQ.matches;
@@ -69,11 +70,35 @@
     }
   }
 
+  /* Playhead + timecode: a 2:58 "track" that loops, starting at 0:42 */
+  var TRACK_LEN = 178;
+  var START_AT = 42;
+  var playhead = document.getElementById('playhead');
+  var timecode = document.getElementById('timecode');
+  var t0 = null;
+  var lastSec = -1;
+
+  function fmt(sec) {
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function drawPlayhead(now) {
+    if (t0 === null) t0 = now;
+    var pos = (START_AT + (now - t0) / 1000) % TRACK_LEN;
+    if (playhead) playhead.style.setProperty('--p', (pos / TRACK_LEN).toFixed(4));
+    var sec = Math.floor(pos);
+    if (timecode && sec !== lastSec) {
+      timecode.textContent = fmt(sec) + ' / ' + fmt(TRACK_LEN);
+      lastSec = sec;
+    }
+  }
+
   var waveVisible = true;
   var lastDraw = 0;
   function loop(now) {
     if (waveVisible && !reduced && !document.hidden && now - lastDraw > 70) { // ~14fps, slow and steppy
       drawWave(now / 1000);
+      drawPlayhead(now);
       lastDraw = now;
     }
     requestAnimationFrame(loop);
@@ -121,6 +146,80 @@
     tagBtn.addEventListener('animationend', function () {
       tagBtn.classList.remove('is-playing');
     });
+  }
+
+  /* ---------- Logo intro + 808 pulse ---------- */
+  var logo = document.querySelector('.logo');
+  var mishSpan = tagBtn && tagBtn.querySelector('span');
+  var headerVisible = true;
+
+  function goLive() {
+    if (!logo || logo.classList.contains('is-live')) return;
+    logo.classList.remove('is-tuning');
+    logo.classList.add('is-live');
+    scheduleKick(0);
+  }
+
+  // Trap-ish kick pattern at 140 BPM (in beats), looping every 8 beats.
+  var BEAT = 60000 / 140;
+  var PATTERN = [0, 2.5, 4, 7, 7.5];
+  var step = 0;
+  function scheduleKick(delay) {
+    setTimeout(function () {
+      if (!reduced && !document.hidden && headerVisible && mishSpan &&
+          !tagBtn.classList.contains('is-playing')) {
+        mishSpan.classList.remove('kick');
+        void mishSpan.offsetWidth;
+        mishSpan.classList.add('kick');
+      }
+      var cur = PATTERN[step];
+      step = (step + 1) % PATTERN.length;
+      var next = step === 0 ? PATTERN[0] + 8 : PATTERN[step];
+      scheduleKick((next - cur) * BEAT);
+    }, delay);
+  }
+
+  if (mishSpan) {
+    mishSpan.addEventListener('animationend', function (e) {
+      if (e.animationName === 'mish-tune') goLive();
+      if (e.animationName === 'kick') mishSpan.classList.remove('kick');
+    });
+  }
+  if (logo) {
+    if (reduced) {
+      goLive();
+    } else {
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        logo.classList.add('is-tuning');
+        setTimeout(goLive, 2500); // safety net if animationend never fires
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+      setTimeout(start, 1200); // don't wait forever on slow fonts
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        headerVisible = entries[0].isIntersecting;
+      }).observe(logo);
+    }
+  }
+
+  /* ---------- Big links scan in on scroll ---------- */
+  var linkList = document.querySelector('.biglinks');
+  if (linkList) {
+    if (reduced || !('IntersectionObserver' in window)) {
+      linkList.classList.add('is-in');
+    } else {
+      var linkObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          linkList.classList.add('is-in');
+          linkObs.disconnect();
+        }
+      }, { threshold: 0.35 });
+      linkObs.observe(linkList);
+    }
   }
 
   /* ---------- Netlify form: submit in place, show thank-you ---------- */
